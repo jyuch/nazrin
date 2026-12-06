@@ -41,7 +41,7 @@ pub fn expand(input: &Path, output: &Path) -> anyhow::Result<()> {
             None => continue,
         };
 
-        if (*file.name()).ends_with('/') {
+        if file.name()?.ends_with('/') {
             let directory_path = output.join(local_path);
             create_dir_all(&directory_path)?;
         } else {
